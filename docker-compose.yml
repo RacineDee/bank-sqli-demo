@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - SESSION_SECRET=change-me-please
+      - DEMO_VULNERABLE=false
+    ports:
+      - "127.0.0.1:3000:3000"
+    # Persist data if you want to keep state across container restarts
+    volumes:
+      - ./data:/app/data

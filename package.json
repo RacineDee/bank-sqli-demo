@@ -1,0 +1,24 @@
+{
+  "name": "sqli-online-banking-demo",
+  "version": "0.1.0",
+  "description": "Educational SQL Injection demo: mock online banking (Node.js/Express + SQLite) with secure and vulnerable modes.",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:vuln": "DEMO_VULNERABLE=true node src/index.js",
+    "dev": "nodemon src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: 'Accounts' }) %>
+<h1 class="h4 mb-3">Your accounts</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Account #</th>
+      <th scope="col" class="text-end">Balance</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (accounts && accounts.length) { %>
+      <% accounts.forEach(a => { %>
+        <tr>
+          <td><%= a.account_number %></td>
+          <td class="text-end">$<%= a.balance.toFixed(2) %></td>
+          <td>
+            <a class="btn btn-sm btn-outline-primary" href="/transactions?accountId=<%= a.id %>">Transactions</a>
+            <a class="btn btn-sm btn-outline-secondary" href="/transfer?accountId=<%= a.id %>">Transfer</a>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="3" class="text-muted">No accounts</td></tr>
+    <% } %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>
